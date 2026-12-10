@@ -1,0 +1,12 @@
+flowchart TB
+    Q["Question"] --> P["Plan<br/>type, genre, readings,<br/>sub-question DAG"]
+    P --> RES
+    subgraph RES["Research subgraph: one per sub-question, parallel by DAG level"]
+        direction LR
+        RU["Reuse atom?"] --> MQ["Queries"] --> S["Web / academic search"] --> RD["Read pages<br/>chunk + index<br/>FTS5 + vectors"] --> X["Extract answer<br/>+ quotes"] --> G{"Safeguards<br/>candidate, verbatim quote,<br/>confidence"}
+        G -- fail --> MQ
+    end
+    RES --> W["Write cited answer"]
+    W --> V{"Verify"}
+    V -- "missing pieces, once" --> RES
+    V -- complete --> A["Answer + citations"]
